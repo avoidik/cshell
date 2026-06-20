@@ -19,6 +19,9 @@ import (
 // envName is the name used for environments this tool creates with a VPC.
 const envName = "cshell"
 
+// version is overridden at build time via -ldflags "-X main.version=…".
+var version = "dev"
+
 func main() {
 	if len(os.Args) < 2 {
 		usage()
@@ -28,6 +31,10 @@ func main() {
 	cmd := os.Args[1]
 	if cmd == "-h" || cmd == "--help" || cmd == "help" {
 		usage()
+		return
+	}
+	if cmd == "version" || cmd == "-v" || cmd == "--version" {
+		fmt.Println("cshell", version)
 		return
 	}
 
@@ -281,6 +288,7 @@ Commands:
   create    Create a CloudShell environment
   delete    Delete a CloudShell environment
   vpcs      List VPCs (or subnets + security groups with -vpc-id)
+  version   Print the cshell version
 
 Common flags:
   -profile <name>   AWS named profile (default: $AWS_PROFILE)

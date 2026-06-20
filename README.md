@@ -11,14 +11,27 @@ hands the session off to the AWS `session-manager-plugin`.
 
 ## Install
 
+Download a prebuilt binary for your platform (Linux/macOS, x86-64/arm64) from the
+[Releases](https://github.com/avoidik/cshell/releases) page, e.g.:
+
 ```sh
-go install github.com/avoidik/cshell@latest
+tar -xzf cshell_$(uname -s | tr A-Z a-z)_$(uname -m | sed 's/x86_64/amd64/;s/aarch64/arm64/').tar.gz
+sudo mv cshell /usr/local/bin/
 ```
 
-Or build locally:
+Or with Go:
 
 ```sh
-go build -o cshell .
+go install github.com/avoidik/cshell@latest   # or: go build -o cshell .
+```
+
+## Releasing
+
+Releases are built by [GoReleaser](https://goreleaser.com) on tag push (CI builds
+Linux/macOS × amd64/arm64 archives + checksums):
+
+```sh
+git tag v0.1.0 && git push origin v0.1.0
 ```
 
 ## Requirements
